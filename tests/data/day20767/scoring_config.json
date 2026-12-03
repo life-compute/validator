@@ -1,0 +1,57 @@
+{
+  "coord_config_version": "2.0.0",
+  "version_map": {
+    "2.0.0": {
+      "modality_tolerance": {
+        "protein": {
+          "tolerance_with_bias": 0.25,
+          "tolerance_without_bias": 0.35,
+          "sanity_min": -16,
+          "sanity_max": 0
+        },
+        "mrna": {
+          "tolerance_with_bias": 0.1,
+          "tolerance_without_bias": 0.1,
+          "sanity_min": -9.5,
+          "sanity_max": -5.5
+        },
+        "crispr": {
+          "tolerance_with_bias": 0.1,
+          "tolerance_without_bias": 0.1,
+          "sanity_min": -9.5,
+          "sanity_max": -5.5
+        },
+        "small_molecule": {
+          "tolerance_with_bias": 0.1,
+          "tolerance_without_bias": 0.1,
+          "sanity_min": -16,
+          "sanity_max": 0
+        }
+      },
+      "target_hit_thresholds": {
+        "CDK4": -9,
+        "ESR1": null,
+        "MYC": null
+      },
+      "sanity_ranges": {
+        "protein": {
+          "min": -16,
+          "max": 0
+        },
+        "mrna": {
+          "min": -9.5,
+          "max": -5.5
+        },
+        "crispr": {
+          "min": -9.5,
+          "max": -5.5
+        },
+        "small_molecule": {
+          "min": -16,
+          "max": 0
+        }
+      },
+      "bias_factor_note": "bias_factor is stored per-verdict in canonical.ndjson; use the per-line value, not a constant from this config."
+    }
+  }
+}

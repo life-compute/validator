@@ -1,0 +1,173 @@
+{
+ "20758": [
+  {
+   "batchHash": "aef82bd3634038e2bedb6f77a0cc7cab5a95748f1fe8dd9af501d53ca8d4e44a",
+   "batchId": "20758000",
+   "day": 20758,
+   "entryCount": 1,
+   "findings": [],
+   "rule": null,
+   "seq": 0,
+   "totalRaw": "700000",
+   "verdict": "sign",
+   "warnings": [
+    {
+     "code": "warn_fee_recipients_unverifiable",
+     "message": "validator fee RECIPIENTS cannot be verified from the public log: the canonical log line (\u00a79) carries no validator_wallet field. Fee AMOUNTS are checked against \u00a76.3; the payee list is not."
+    }
+   ]
+  }
+ ],
+ "20759": [
+  {
+   "batchHash": "f840f5f85df0bb9b6e7d908cb3aec5111f893a4f15f07ff33e5c1de889f6dba3",
+   "batchId": "20759000",
+   "day": 20759,
+   "entryCount": 1,
+   "findings": [],
+   "rule": null,
+   "seq": 0,
+   "totalRaw": "4200000",
+   "verdict": "sign",
+   "warnings": [
+    {
+     "code": "warn_fee_recipients_unverifiable",
+     "message": "validator fee RECIPIENTS cannot be verified from the public log: the canonical log line (\u00a79) carries no validator_wallet field. Fee AMOUNTS are checked against \u00a76.3; the payee list is not."
+    }
+   ]
+  }
+ ],
+ "20760": [
+  {
+   "batchHash": "40ac45a1f5bcbfda29bc54fd460a4e64e9f78e640c8e19cb08ed141212dfe9c1",
+   "batchId": "20760000",
+   "day": 20760,
+   "entryCount": 1,
+   "findings": [],
+   "rule": null,
+   "seq": 0,
+   "totalRaw": "3500000",
+   "verdict": "sign",
+   "warnings": [
+    {
+     "code": "warn_fee_recipients_unverifiable",
+     "message": "validator fee RECIPIENTS cannot be verified from the public log: the canonical log line (\u00a79) carries no validator_wallet field. Fee AMOUNTS are checked against \u00a76.3; the payee list is not."
+    }
+   ]
+  }
+ ],
+ "20761": [
+  {
+   "batchHash": "10292a7a8dfe3349acce0f7305eb821a61c1d07276fedbf4d3b05ddf56523413",
+   "batchId": "20761000",
+   "day": 20761,
+   "entryCount": 1,
+   "findings": [],
+   "rule": null,
+   "seq": 0,
+   "totalRaw": "4200000",
+   "verdict": "sign",
+   "warnings": [
+    {
+     "code": "warn_fee_recipients_unverifiable",
+     "message": "validator fee RECIPIENTS cannot be verified from the public log: the canonical log line (\u00a79) carries no validator_wallet field. Fee AMOUNTS are checked against \u00a76.3; the payee list is not."
+    }
+   ]
+  }
+ ],
+ "20762": [
+  {
+   "batchHash": "6d563e0ac592b468273be888e73797f0a9fe802f95a697860db66f0784472e0f",
+   "batchId": "20762000",
+   "day": 20762,
+   "entryCount": 1,
+   "findings": [],
+   "rule": null,
+   "seq": 0,
+   "totalRaw": "4200000",
+   "verdict": "sign",
+   "warnings": [
+    {
+     "code": "warn_fee_recipients_unverifiable",
+     "message": "validator fee RECIPIENTS cannot be verified from the public log: the canonical log line (\u00a79) carries no validator_wallet field. Fee AMOUNTS are checked against \u00a76.3; the payee list is not."
+    }
+   ]
+  }
+ ],
+ "20763": [
+  {
+   "batchHash": "5b5b9bffdc2a29cdf77c8e288641f51c5f802b4836ee4b8f48ba5c9ae1f7a2fc",
+   "batchId": "20763000",
+   "day": 20763,
+   "entryCount": 1,
+   "findings": [],
+   "rule": null,
+   "seq": 0,
+   "totalRaw": "4900000",
+   "verdict": "sign",
+   "warnings": [
+    {
+     "code": "warn_fee_recipients_unverifiable",
+     "message": "validator fee RECIPIENTS cannot be verified from the public log: the canonical log line (\u00a79) carries no validator_wallet field. Fee AMOUNTS are checked against \u00a76.3; the payee list is not."
+    }
+   ]
+  }
+ ],
+ "20764": [
+  {
+   "batchHash": "5868aec4b1c29151444c8dc6e055eb15b8925b91c4e5c976160359d79000c3da",
+   "batchId": "20764000",
+   "day": 20764,
+   "entryCount": 1,
+   "findings": [],
+   "rule": null,
+   "seq": 0,
+   "totalRaw": "4600000",
+   "verdict": "sign",
+   "warnings": [
+    {
+     "code": "warn_fee_recipients_unverifiable",
+     "message": "validator fee RECIPIENTS cannot be verified from the public log: the canonical log line (\u00a79) carries no validator_wallet field. Fee AMOUNTS are checked against \u00a76.3; the payee list is not."
+    }
+   ]
+  }
+ ],
+ "20765": [
+  {
+   "batchHash": "ecf83987cd77a0c79a920be1c0a92e55f135648ae485c3eeceaeb5a2c9e91c8b",
+   "batchId": "20765000",
+   "day": 20765,
+   "entryCount": 1,
+   "findings": [],
+   "rule": null,
+   "seq": 0,
+   "totalRaw": "5000000",
+   "verdict": "sign",
+   "warnings": [
+    {
+     "code": "warn_fee_recipients_unverifiable",
+     "message": "validator fee RECIPIENTS cannot be verified from the public log: the canonical log line (\u00a79) carries no validator_wallet field. Fee AMOUNTS are checked against \u00a76.3; the payee list is not."
+    }
+   ]
+  }
+ ],
+ "20766": [
+  {
+   "batchHash": "07c5a2eafecd501fe4a9bd105d8d1051774a5bf3fb0483749fbb5ea8fbed9473",
+   "batchId": "20766000",
+   "day": 20766,
+   "entryCount": 1,
+   "findings": [],
+   "rule": null,
+   "seq": 0,
+   "totalRaw": "3100000",
+   "verdict": "sign",
+   "warnings": [
+    {
+     "code": "warn_fee_recipients_unverifiable",
+     "message": "validator fee RECIPIENTS cannot be verified from the public log: the canonical log line (\u00a79) carries no validator_wallet field. Fee AMOUNTS are checked against \u00a76.3; the payee list is not."
+    }
+   ]
+  }
+ ]
+}

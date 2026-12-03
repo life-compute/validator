@@ -198,6 +198,97 @@ All settings have sensible defaults. See `.env.example` for the full list.
 
 ---
 
+## Payout signing key — create it once
+
+The payout key is a **separate** key from the validator's verdict-signing key:
+one compromised key must never be able to both issue verdicts and authorise
+payouts. Create it once, on the rig, with the checker's own `keygen` command.
+
+```bash
+# 1. Owner-only directory for the key (do this first — keygen will not
+#    create the directory for you).
+mkdir -p -m 700 /root/keys
+
+# 2. Create the payout key.  Prints ONLY the base58 public key and the path.
+python -m payout.cli keygen --out /root/keys/payout-online.json
+
+# 3. Read the public key back at any time (prints the public key, nothing else).
+python -m payout.cli pubkey --key /root/keys/payout-online.json
+```
+
+`keygen` takes its seed from `os.urandom(32)`, writes the Solana keypair
+format (a JSON array of 64 numbers: the 32-byte seed followed by the 32-byte
+public key), creates the file with `O_EXCL` at mode `0600`, and self-checks
+the result — it signs and verifies a test message and reads the file back off
+disk — before reporting success. It **refuses to overwrite an existing file**:
+there is no `--force`. To rotate, move the old file aside deliberately first.
+
+> **Only the public key ever leaves the rig.** The base58 string printed by
+> `keygen`/`pubkey` is the only thing you register, paste into an issue, send
+> to the coordinator, or put in a backup note. The key file itself — and the
+> seed inside it — never leaves `/root/keys`: do not copy it to another
+> machine, do not commit it, do not paste its contents anywhere, and do not
+> include it in logs or support bundles. Anyone holding that file can
+> authorise payouts as you.
+
+The checker also **refuses to start** if `PAYOUT_KEYPAIR` points at a file
+that is readable or writable by anyone other than its owner. If you ever see
+that refusal, fix the permissions rather than relaxing the check:
+
+```bash
+chmod 600 /root/keys/payout-online.json
+```
+
+---
+
+## Payout batch checker — daily run
+
+The payout checker verifies a day's payout batch independently and signs it
+only if it is accepted. It is a separate command from the validator daemon and
+touches no verdict path.
+
+```bash
+# Required: the payout key is SEPARATE from the validator's verdict key.
+# The command refuses to start if PAYOUT_KEYPAIR is unset, if its file is
+# readable by anyone but its owner, or if its public key equals
+# VALIDATOR_KEYPAIR's.  `sign` never creates or rotates a key — use `keygen`.
+export PAYOUT_KEYPAIR=/root/keys/payout-online.json
+export VALIDATOR_KEYPAIR=/secure/validator_key.json
+export PROGRAM_ID=BU7WVCvy9CqypB7Hqhw6RJakAeSieVsWNapytQpFgi18
+export LIFE_MINT=CVDFLCAjXhVWiPXH9nTCTpCgVzmDVoiPzNJYuccr1dqB
+export TARGETS_TABLE=/path/to/targets_table.json   # SHA-verified (§12)
+export PAYOUT_ANCHORS=/path/to/anchors.json        # day -> anchored logHash (§9)
+export PAYOUT_STATE_DIR=/var/lib/life/payout_state # the replay ledger
+
+# Write the signature file only (does NOT contact the signature route):
+python -m payout.cli sign \
+  --coordinator https://api.example.org \
+  --day 20002 \
+  --out /var/lib/life/signatures/day_20002.json
+
+# Same, and submit it to POST /payout/{day}/signature:
+python -m payout.cli sign --coordinator https://api.example.org \
+  --day 20002 --out /var/lib/life/signatures/day_20002.json --post
+```
+
+Exit codes: `0` accepted and signed, `2` refused (no file written — the first
+failing rule is printed to stdout), `3` refused to start (bad configuration).
+
+What it does before signing, in order (BATCH_SPEC §C5r.3):
+
+1. Requires `GET /log/{day}` to say `closed: true` **explicitly** — for the
+   batch day and every day of the §6a replay range. A missing `closed` key is
+   refused, not assumed.
+2. Fetches `GET /payout/{day}` and takes the batch out of the envelope.
+3. Recomputes every batch hash from the canonical log and applies all §5.0
+   rules in order; the hash the envelope advertises is never trusted.
+4. Signs the raw 32 bytes of each chunk's batch hash, and never signs a
+   `batchId` that the ledger has already signed.
+
+A refused batch writes no file. Run it once per closed day, after day-close.
+
+---
+
 ## Related Repos
 
 - [life-compute/miner](https://github.com/life-compute/miner) — GPU miner
